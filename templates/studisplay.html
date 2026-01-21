@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sample.css') }}">
+    <style>
+       th,td,tr{
+        border: 3px solid black;
+        padding:20px;
+       }
+       th{
+        color: blue;
+       }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="one">This is Display Page</h1>
+    <!-- {{a}} -->
+    <!-- <script src="{{ url_for('static', filename='js/example.js') }}"></script>
+    <img src="{{ url_for('static', filename='images/images.jpg') }}" width="400"> </img><br><br> -->
+    <!-- <button onclick="displaypopup()">click</button> -->
+
+
+    <table>
+        <tr>
+            <th>STUDENT ID</th>
+            <th>STUDENT NAME</th>
+            <th>STUDENT AGE</th>
+            <th>STUDENT ADDRESS</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+        {% for i in a %}
+        <tr>
+            <td>{{i.ID}}</td>
+            <td>{{i.STUDENT_NAME}}</td>
+            <td>{{i.STUDENT_AGE}}</td>
+            <td>{{i.Address}}</td>
+            <td><button><a href="{{url_for("updateStudent",id = i.ID)}}">Update</a></button></td>
+            <td><button><a href="{{url_for("deletestudent",id = i.ID)}}">Delete</a></button></td>
+           
+        </tr>
+       {% endfor %}
+    </table>
+
+    
+</body>
+{% endblock %}
+</html>

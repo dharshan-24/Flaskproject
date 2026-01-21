@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hai</title>
+</head>
+<body>
+    <h1>This is Add Student Page</h1>
+    <form action="/Addstudent" method="POST">
+        <div>
+        <label for="name">Student Name :
+        <input type="text" id="name" name="Stu_name" placeholder="Enter youu name" required>
+        </label></div><br>
+         
+        <div>
+        <label for="age">Student Age :
+        <input type="number" id="age" name="age" placeholder="Enter your age" required>
+        </label></div><br>
+
+        <div>
+        <label for="address">Student Address :
+        <input type="text" id="address" name="address" placeholder="Enter your Address" required>
+        </label></div><br>
+        <button type="submit" class="btn btn-success">Submit</button>
+
+    </form>
+    
+</body>
+{% endblock %}
+</html>
